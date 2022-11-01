@@ -1,2 +1,2 @@
-##Diseño
+####Diseño
 *Componentes adicionales de skeleton

@@ -1,0 +1,221 @@
+Menú Vertical
+Para obtener un menú vertical como el que tengo en este repositorio deberemos emplear el siguiente código, donde en primer lugar creo unas variables donde almacenare los distintos colores y fuentes y a continuación le doy formato a los distintos elementos los cuales están contenido en una section dentro del main:
+
+@font-face {
+    font-family: "Fpop";
+    src: url("./assets/fuentes/Poppins-Light.ttf");
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+@font-face {
+    font-family: "Ftit";
+    src: url("./assets/fuentes/TitilliumWeb-Regular.ttf");
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+$temaOscuro: (
+    "fuente":Fpop,
+    "fuenteTitulo":Ftit,
+    "colorPrimario":rgb(25, 25, 25),
+    "colorSecundario":rgb(45, 66, 99),
+    "colorTerciario":rgb(247, 148, 67),
+    "colorCuadruple":rgb(236, 219, 186),
+);
+section.menu {
+        height: 550px;
+        background-color: map.get($temaOscuro, "colorCuadruple");
+
+        ul {
+            list-style: none;
+            text-align: center;
+            margin-top: 60px;
+            color: map.get($temaOscuro, "colorSecundario");
+
+            li {
+                border: 1px solid map.get($temaOscuro, "colorPrimario");
+                border-radius: 10px;
+                margin: 10px;
+            }
+
+            li:hover {
+                background-color: map.get($temaOscuro, "colorTerciario");
+                ;
+            }
+        }
+    }
+
+En cuanto a la estructura que debemos tener en el index seria la siguiente:
+<section class="two columns menu">
+        <div class="row">
+        <ul class="twelve columns">
+             <li>Inicio</li>
+             <li>Tareas</li>
+             <li>Ayuda</li>
+            <li>Contacto</li>
+        </ul>
+    </div>
+</section>
+---------------------------------------------------------------Menu acordeon------------------------------------------
+En cuanto a los estilos empleados utilizamos las mismas variables que en el menu anterior quedando de la siguiente forma:
+@mixin acordeon($tema) {
+    div.acordeon {
+        div {
+            display: block;
+            width: 100%;
+
+            h3 {
+                font: 10pt Arial;
+                width: 100%;
+                padding-left: 1em;
+                background: map.get($tema,"colorCuadruple");
+                height: 3em;
+                text-transform: uppercase;
+                line-height: 3em;
+                color: map.get($tema, "colorTerciario");
+                margin: 0;
+
+                &:hover {
+                    background-color: map.get($tema, "colorPrimario");
+                }
+
+                span {
+                    float: right;
+                    padding-right: 2em;
+                }
+            }
+
+            article {
+                background-color: map.get($tema, "colorCuadruple");
+                color: map.get($tema, "colorPrimario");
+                border: 2px solid map.get($tema, "colorPrimario");
+                display: none;
+
+            }
+        }
+    }
+}
+Y para su estructura hemos realizado la siguiente:
+<div class="container">
+            <div class="row">
+                <div class="five columns">
+                    <div class="acordeon">
+                        <div>
+                            <h3 id="prueba">
+                                Ubicacion <span> + </span>
+                            </h3>
+                            <article>
+                                Calle falsa 123
+                            </article>
+                        </div>
+                        <div>
+                            <h3>
+                             Trabaja con nosotros<span> + </span>
+                            </h3>
+                            <article>
+                                Manda un correo a prueba@gmail.com
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+------------------------------------------------------------------Menu pestañas-----------------------------------------------------------
+Para el menu de pestañas elegimos un tema claro con lo que las varibles las de los colores y fuentes son diferentes a los empleados anteriormente, en cuanto al estilo para darle la forma seria el siguiente:
+@font-face {
+  font-family: "Fmon";
+  src: url("./assets/fuentes/Montserrat-Light.ttf");
+  font-weight: normal;
+  font-style: normal;
+
+}
+$temaClaro: (
+  "fuente":Fmon,
+  "fuenteTitulo":Ftit,
+  "colorPrimario":#FCF8F3,
+  "colorSecundario":#AEDADD,
+  "colorTerciario":#DB996C,
+  "colorCuadruple":#6E7DA2,
+);
+ @mixin pestanias ($tema) {
+        
+        ul{
+            list-style: none;
+            display: flow-root;
+            margin: 0;
+            margin-top: 15px;
+        }
+
+        ul>li{
+            border-radius: 10px 10px 0px 0px;
+            float: left;
+            padding: 1em;
+            background-color: map.get($tema, "colorCuadruple");
+            margin:0;
+            margin-left: 1em;
+        }
+        ul>li:active{
+            
+            background-color: map.get($tema, "colorTerciario");
+            border-bottom: 0px;
+        }
+        ul>li>a{
+            text-decoration: none;
+        }
+
+        ul+div{
+            background-color: map.get($tema, "colorTerciario");
+            height:440px;
+            position: relative;
+            padding-top:1em ;
+        }
+    }
+En cuanto a su estructura tenemos la siguiente:
+<div class="row">
+        <div class="twelve columnsm m-two lg-two desaparece-pequenio">
+            <ul>
+                <li><a href="">Inicio</a></li>
+                <li><a href="">Tareas</a></li>
+                <li><a href="">Perfil</a></li>
+                <li><a href="">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+
+-----------------------------------------------------------------Menu botones-------------------------------------------------------------
+En este último caso empleamos las variables que hemos empleado tanto en el menu verical como en el arcodeon y la estructura es la misma que hemos empleado con el menu de pestañas.
+@mixin menuBotones($tema) {
+
+        ul {   
+            background-color: map.get($tema, "colorPrimario");
+            list-style: none;
+            text-align: center;
+            margin:0;
+            li {
+                display: inline-block;
+                border: 1px solid map.get($tema, "colorSecundario");
+                border-radius: 10px;
+                padding: 10px;
+                text-align: center;
+                margin-top: 20px;
+
+                a {
+                    text-decoration: none;
+                    color: map.get($tema, "colorTerciario");
+                }
+
+                a:hover,
+                :active {
+                    text-decoration: none;
+                    color: map.get($tema, "colorSecundario");
+                }
+            }
+
+            li:hover {
+                background-color: map.get($tema, "colorCuadruple");
+            }
+        }
+    }
